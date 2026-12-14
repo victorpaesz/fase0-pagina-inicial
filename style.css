@@ -1,0 +1,137 @@
+/* Fase 0 — CSS essencial: variáveis, box model, FlexBox, Grid e responsivo */
+
+:root {
+  --cor-fundo: #f7f7f5;
+  --cor-texto: #1c1c1e;
+  --cor-destaque: #111111;
+  --cor-cartao: #ffffff;
+  --espaco: 1rem;
+}
+
+* {
+  box-sizing: border-box; /* box model: padding não estoura a largura */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+/* FlexBox: logo de um lado, menu do outro */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espaco) calc(var(--espaco) * 1.5);
+  background: var(--cor-destaque);
+  color: #ffffff;
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.logo span {
+  color: #ffffff;
+}
+
+.topo ul {
+  display: flex;
+  gap: var(--espaco);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topo a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 1.5);
+}
+
+.hero {
+  text-align: center;
+  padding: calc(var(--espaco) * 2) 0;
+}
+
+.foto-placeholder {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  margin-top: var(--espaco);
+  border: 2px dashed #9a9a9a;
+  border-radius: 12px;
+  color: #555555;
+}
+
+/* Grid: 3 colunas no desktop */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espaco);
+}
+
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  padding: var(--espaco);
+}
+
+form {
+  display: grid;
+  gap: calc(var(--espaco) / 2);
+  max-width: 420px;
+}
+
+input {
+  padding: 0.6rem;
+  border: 1px solid #bdbdbd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-destaque);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  padding: var(--espaco);
+  color: #555555;
+}
+
+/* Responsivo: 1 coluna no celular */
+@media (max-width: 640px) {
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .topo {
+    flex-direction: column;
+    gap: calc(var(--espaco) / 2);
+  }
+}
